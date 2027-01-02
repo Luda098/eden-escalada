@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-sans: "Outfit", "Avenir Next", system-ui, sans-serif;
+
+  --color-bg: #100e0c;
+  --color-surface: #1c1916;
+  --color-surface-2: #26221d;
+  --color-fg: #e8e2d6;
+  --color-muted: #9a9186;
+  --color-line: #3a342c;
+  --color-ember: #d4654a;
+  --color-ember-ink: #2a1410;
+  --color-brass: #d4a574;
+  --color-ward: #8eae9a;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ember-ink);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-in {
+  animation: rise 220ms ease-out;
+}
+
+@keyframes pulse-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.pulse-pop {
+  animation: pulse-pop 1.7s ease-out forwards;
+}
+
+@keyframes banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes loot-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.94);
+  }
+  16% {
+    opacity: 1;
+    transform: none;
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-0.4rem);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2.75rem) scale(1.03);
+  }
+}
+
+.loot-rise {
+  animation: loot-rise 2.2s ease-out forwards;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes notice-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.notice-in {
+  animation: notice-in 150ms ease-out both;
+}
+
+.notice-out {
+  animation: notice-out 200ms ease-in both;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scene-in {
+  animation: scene-in 240ms ease-out both;
+}
+
+html.reduce-motion .notice-in,
+html.reduce-motion .notice-out,
+html.reduce-motion .scene-in,
+html.reduce-motion .loot-rise,
+html.reduce-motion .panel-in {
+  animation: none;
+}
+
+@keyframes dig {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: scale(1.03) translateX(-6px);
+  }
+  70% {
+    transform: scale(1.01) translateX(4px);
+  }
+}
+
+.dig {
+  animation: dig 420ms ease-out;
+}
+
+html[data-font="fraunces"] {
+  --font-sans: var(--font-display);
+}
+html[data-font="serif"] {
+  --font-sans: "Iowan Old Style", Palatino, "Times New Roman", serif;
+}
+html[data-font="sistema"] {
+  --font-sans: system-ui, sans-serif;
+}
+html[data-scale="grande"] {
+  font-size: 18px;
+}
+
+@keyframes hit-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-7px);
+  }
+  60% {
+    transform: translateX(5px);
+  }
+}
+
+.hit-shake {
+  animation: hit-shake 280ms ease-out;
+}
+
+.figure-cut {
+  mask-image: radial-gradient(ellipse 68% 76% at 50% 46%, #000 46%, transparent 74%);
+}
+
+.figure-stage {
+  mask-image: radial-gradient(ellipse 82% 86% at 50% 50%, #000 64%, transparent 82%);
+}
+
+@keyframes pose-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pose-in {
+  animation: pose-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
